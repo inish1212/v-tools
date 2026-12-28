@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RHLM385CRF"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-RHLM385CRF');</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3226915964315740" crossorigin="anonymous"></script>
+    <link rel="icon" href="/fabicon.png?v=1" type="image/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>プライバシーポリシー | V-TOOLS</title>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&family=Dela+Gothic+One&family=Noto+Serif+JP:wght@900&family=Sawarabi+Mincho&family=Shippori+Mincho:wght@800&family=Noto+Sans+JP:wght@700&family=Zen+Maru+Gothic:wght@700;900&family=BIZ+UDPGothic:wght@700&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --accent: #6c7dff; 
+            --bg: #f4f5f7; 
+            --panel: #ffffff; 
+            --text: #33334e; 
+            --text-sub: #86868b;
+            --border: #e1e1e8; 
+            --glass-bg: rgba(255, 255, 255, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --blur: 20px;
+        }
+        
+        body { font-family: 'Quicksand', 'Noto Sans JP', sans-serif; background: var(--bg); color: var(--text); margin: 0; display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; }
+        
+        header { 
+            background: var(--glass-bg); backdrop-filter: blur(var(--blur)); -webkit-backdrop-filter: blur(var(--blur));
+            padding: 0 40px; height: 80px; 
+            display: flex; justify-content: space-between; align-items: center; 
+            position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--glass-border); box-sizing: border-box;
+        }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .header-logo-img { height: 32px; width: auto; cursor: pointer; transition: 0.3s; }
+        .header-logo-img:hover { opacity: 0.7; }
+
+        .nav-trigger { border: none; background: none; cursor: pointer; padding: 10px; display: flex; flex-direction: column; gap: 5px; z-index: 2100; }
+        .nav-trigger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s; }
+        .nav-trigger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .nav-trigger.active span:nth-child(2) { opacity: 0; }
+        .nav-trigger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        .nav-menu { position: fixed; top: 0; left: 0; width: 300px; height: 100vh; background: #fff; transform: translateX(-100%); transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); z-index: 2000; padding: 100px 25px 40px; box-shadow: 20px 0 60px rgba(0,0,0,0.05); box-sizing: border-box; }
+        .nav-menu.active { transform: translateX(0); }
+        .nav-menu-list { list-style: none; padding: 0; margin: 0; }
+        .nav-menu-item { margin-bottom: 12px; }
+        .nav-menu-link { display: block; padding: 15px 20px; color: var(--text); text-decoration: none; border-radius: 15px; transition: 0.2s; }
+        .nav-menu-link:hover { background: #f5f5f7; color: var(--accent); }
+        .nav-menu-label { display: block; font-weight: 800; font-size: 14px; }
+        .nav-menu-desc { display: block; font-size: 10px; font-weight: 700; opacity: 0.5; margin-top: 3px; }
+
+        main { flex: 1; padding: 60px 20px; display: flex; justify-content: center; }
+
+        /* ドキュメントコンテナのスタイル */
+        .document-container {
+            background: #fff;
+            max-width: 800px;
+            width: 100%;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+            border: 1px solid var(--border);
+            box-sizing: border-box;
+        }
+
+        .doc-title {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--accent);
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f5;
+        }
+
+        .doc-section { margin-bottom: 40px; }
+        .doc-section h2 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text);
+            border-left: 4px solid var(--accent);
+            padding-left: 12px;
+            margin-bottom: 15px;
+        }
+        .doc-section p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
+        .doc-section a { color: var(--accent); font-weight: 700; text-decoration: none; }
+        .doc-section a:hover { text-decoration: underline; }
+
+        /* フッター */
+        .site-footer { background: #fff; padding: 80px 40px 40px; border-top: 1px solid #f0f0f5; margin-top: auto; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; }
+        .f-logo { height: 28px; margin-bottom: 10px; }
+        .tagline { font-size: 11px; font-weight: 800; color: #a1a1a6; text-transform: uppercase; }
+        .f-nav { display: flex; gap: 60px; }
+        .nav-col { display: flex; flex-direction: column; gap: 10px; }
+        .nav-label { font-size: 10px; font-weight: 900; color: var(--accent); margin-bottom: 5px; }
+        .f-nav a { text-decoration: none; color: #1d1d1f; font-size: 13px; font-weight: 700; }
+        .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 30px; border-top: 1px solid #f5f5f7; display: flex; justify-content: center; }
+        .copy { font-size: 11px; font-weight: 700; color: #d2d2d7; }
+
+        @media (max-width: 850px) {
+            header { padding: 0 20px; height: 70px; }
+            .header-logo-img { height: 28px; }
+            .document-container { padding: 30px 20px; }
+            .doc-title { font-size: 22px; margin-bottom: 30px; }
+            .doc-section h2 { font-size: 16px; }
+            .doc-section p { font-size: 13px; }
+            .site-footer { padding: 50px 20px 30px; }
+            .f-nav { gap: 30px; width: 100%; justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <button class="nav-trigger" id="navBtn"><span></span><span></span><span></span></button>
+        <img src="logo.png" alt="V-TOOLS" class="header-logo-img" onclick="location.href='/index.html'">
+    </div>
+    <div style="font-size: 10px; color: var(--text-sub); font-weight: 800; letter-spacing: 0.3em;">Power to VTuber</div>
+</header>
+
+<nav class="nav-menu" id="navMenu">
+    <ul class="nav-menu-list">
+        <li class="nav-menu-item"><a href="/index.html" class="nav-menu-link"><span class="nav-menu-label">TOP</span></a></li>
+        <li class="nav-menu-item"><a href="/watermark.html" class="nav-menu-link"><span class="nav-menu-label">WATERMARK-STUDIO</span><span class="nav-menu-desc">（透かし入れ）</span></a></li>
+        <li class="nav-menu-item"><a href="/stacker.html" class="nav-menu-link"><span class="nav-menu-label">OHAV-STACKER</span><span class="nav-menu-desc">（画像重ね）</span></a></li>
+        <li class="nav-menu-item"><a href="/neta-maker.html" class="nav-menu-link"><span class="nav-menu-label">NETA-MAKER</span><span class="nav-menu-desc">（SNSネタ画像）</span></a></li>
+        <li class="nav-menu-item"><a href="/schedule/schedule.html" class="nav-menu-link"><span class="nav-menu-label">SCHEDULE-MAKER</span><span class="nav-menu-desc">（配信スケジュール）</span></a></li>
+    </ul>
+</nav>
+
+<main>
+    <div class="document-container">
+        <h1 class="doc-title">プライバシーポリシー</h1>
+
+        <div class="doc-section">
+            <h2>第1条（はじめに）</h2>
+            <p>本プライバシーポリシーは、V-TOOLS（以下、「当サイト」とします）が提供する各種サービスやツールにおいて、利用者の個人情報もしくはそれに準ずる情報を取り扱う際に、当サイトが遵守する方針を示したものです。</p>
+        </div>
+
+        <div class="doc-section">
+            <h2>第2条（ツール利用時の画像等のデータについて）</h2>
+            <p>当サイトが提供する画像編集ツール（WATERMARK-STUDIO、OHAV-STACKER等）において、利用者が読み込んだ画像データは<strong>すべて利用者のブラウザ（端末）上でのみ処理されます。</strong></p>
+            <p>当サイトのサーバーに画像データがアップロードされたり、保存・収集されることは一切ありません。未公開の立ち絵や機密情報を含む画像であっても、外部に流出することなく安全にご利用いただけます。</p>
+        </div>
+
+        <div class="doc-section">
+            <h2>第3条（アクセス解析ツールについて）</h2>
+            <p>当サイトでは、Googleによるアクセス解析ツール「Googleアナリティクス」を利用しています。<br>このGoogleアナリティクスはトラフィックデータの収集のためにクッキー（Cookie）を使用しております。トラフィックデータは匿名で収集されており、個人を特定するものではありません。</p>
+            <p>この機能はCookieを無効にすることで収集を拒否することが出来ますので、お使いのブラウザの設定をご確認ください。この規約に関して、詳しくは<a href="https://marketingplatform.google.com/about/analytics/terms/jp/" target="_blank" rel="noopener noreferrer">Googleアナリティクス利用規約</a>をご覧ください。</p>
+        </div>
+
+        <div class="doc-section">
+            <h2>第4条（広告の配信について）</h2>
+            <p>当サイトは、第三者配信の広告サービス「Google AdSense（グーグルアドセンス）」を利用しています。<br>広告配信事業者は、利用者の興味に応じた広告を表示するためにクッキー（Cookie）を使用することがあります。</p>
+            <p>利用者は、広告設定でパーソナライズ広告を無効にすることができます。その設定方法やGoogleアドセンスに関する詳細は<a href="https://policies.google.com/technologies/ads?hl=ja" target="_blank" rel="noopener noreferrer">「広告 – ポリシーと規約 – Google」</a>をご確認ください。</p>
+        </div>
+
+        <div class="doc-section">
+            <h2>第5条（免責事項）</h2>
+            <p>当サイトのコンテンツ・情報について、できる限り正確な情報を提供するように努めておりますが、正確性や安全性を保証するものではありません。<br>当サイトに掲載された内容によって生じた損害等の一切の責任を負いかねますのでご了承ください。</p>
+        </div>
+
+        <div class="doc-section">
+            <h2>第6条（プライバシーポリシーの変更）</h2>
+            <p>当サイトは、個人情報に関して適用される日本の法令を遵守するとともに、本ポリシーの内容を適宜見直しその改善に努めます。<br>修正された最新のプライバシーポリシーは常に本ページにて開示されます。</p>
+            <p style="text-align: right; margin-top: 30px; font-weight: 700; color: #888;">策定日：2026年3月28日</p>
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <img src="logo.png" alt="V-TOOLS" class="f-logo">
+            <p class="tagline">Creative Suite for Next Generation</p>
+        </div>
+        <nav class="f-nav">
+            <div class="nav-col"><span class="nav-label">TOOLS</span><a href="/watermark.html">Watermark</a><a href="/stacker.html">Stacker</a></div>
+            <div class="nav-col"><span class="nav-label">CREATIVE</span><a href="/neta-maker.html">Neta-Maker</a><a href="/schedule/schedule.html">Schedule</a></div>
+            <div class="nav-col">
+                <span class="nav-label">LEGAL</span>
+                <a href="/policy.html">Terms of Service / Privacy Policy</a> <a href="/contact.html">Contact</a>
+            </div>
+        </nav>
+    </div>
+    <div class="footer-bottom"><p class="copy">&copy; 2026 V-TOOLS. / TOKYO, JAPAN.</p></div>
+</footer>
+
+<script>
+    const navBtn = document.getElementById('navBtn'), navMenu = document.getElementById('navMenu');
+    navBtn.onclick = (e) => { e.stopPropagation(); navBtn.classList.toggle('active'); navMenu.classList.toggle('active'); };
+    document.addEventListener('click', (e) => { if (navMenu.classList.contains('active') && !navMenu.contains(e.target) && e.target !== navBtn) { navBtn.classList.remove('active'); navMenu.classList.remove('active'); } });
+</script>
+</body>
+</html>

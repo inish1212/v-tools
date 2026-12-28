@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RHLM385CRF"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-RHLM385CRF');</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3226915964315740" crossorigin="anonymous"></script>
+    <link rel="icon" href="/fabicon.png?v=1" type="image/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>OHAV-STACKER v1.0 | V-TOOLS</title>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&family=Dela+Gothic+One&family=Noto+Serif+JP:wght@900&family=Sawarabi+Mincho&family=Shippori+Mincho:wght@800&family=Noto+Sans+JP:wght@700&family=Zen+Maru+Gothic:wght@700;900&family=BIZ+UDPGothic:wght@700&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #6c7dff; --bg: #f0f2f5; --panel: #ffffff; --text: #33334e; --border: #e1e1e8; }
+        body { font-family: 'Quicksand', 'Noto Sans JP', sans-serif; background: var(--bg); color: var(--text); margin: 0; display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
+        
+        header { padding: 0 15px; height: 60px; display: flex; justify-content: space-between; align-items: center; background: #fff; border-bottom: 1px solid var(--border); z-index: 2000; flex-shrink: 0; }
+        .header-left { display: flex; align-items: center; gap: 5px; }
+        .header-logo-img { height: 24px; cursor: pointer; }
+        .version-tag { font-size: 9px; color: var(--accent); font-weight: 900; letter-spacing: 0.2em; margin-left: 5px; }
+
+        .nav-trigger { border: none; background: none; cursor: pointer; padding: 10px; display: flex; flex-direction: column; gap: 4px; z-index: 2100; }
+        .nav-trigger span { display: block; width: 20px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s; }
+        .nav-trigger.active span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+        .nav-trigger.active span:nth-child(2) { opacity: 0; }
+        .nav-trigger.active span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+        .nav-menu { position: fixed; top: 0; left: 0; width: 280px; height: 100%; background: #fff; border-right: 1px solid var(--border); transform: translateX(-100%); transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1900; padding: 80px 20px 40px; box-shadow: 10px 0 30px rgba(0,0,0,0.05); box-sizing: border-box; overflow-y: auto; }
+        .nav-menu.active { transform: translateX(0); }
+        .nav-menu-list { list-style: none; padding: 0; margin: 0; }
+        .nav-menu-item { margin-bottom: 8px; }
+        .nav-menu-link { display: block; padding: 12px 15px; color: var(--text); text-decoration: none; border-radius: 10px; transition: 0.2s; }
+        .nav-menu-link:hover { background: #f8f9fc; color: var(--accent); }
+        .nav-menu-link.active { background: rgba(108, 125, 255, 0.1); color: var(--accent); }
+        .nav-menu-label { display: block; font-weight: 800; font-size: 13px; line-height: 1.2; }
+        .nav-menu-desc { display: block; font-size: 9px; font-weight: 700; opacity: 0.6; margin-top: 2px; }
+
+        main { flex: 1; display: flex; overflow: hidden; position: relative; flex-direction: row; }
+
+        .preview-area { flex: 1; background: #dcdde1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; overflow: hidden; position: relative; }
+        
+        /* 透過用の市松模様を追加 */
+        .canvas-container { 
+            position: relative; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15); 
+            background-color: #fff;
+            background-image: linear-gradient(45deg, #eee 25%, transparent 25%, transparent 75%, #eee 75%, #eee), linear-gradient(45deg, #eee 25%, transparent 25%, transparent 75%, #eee 75%, #eee);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            line-height: 0; 
+            border-radius: 4px; 
+            max-width: 100%; 
+            max-height: calc(100% - 80px); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+        }
+        canvas { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; touch-action: none; outline: none; }
+
+        .quick-tools { 
+            margin-top: 15px; display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; 
+            gap: 8px; background: rgba(255,255,255,0.95); padding: 10px 15px; border-radius: 50px; 
+            backdrop-filter: blur(10px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); z-index: 5; max-width: 95vw; scrollbar-width: none; flex-shrink: 0;
+        }
+        .quick-tools::-webkit-scrollbar { display: none; }
+        
+        .tool-btn { border: none; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; transition: 0.2s; color: var(--text); min-width: 50px; border-radius: 12px; flex-shrink: 0; }
+        .tool-btn svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.5; fill: none; }
+        .tool-btn:hover { background: rgba(108,125,255,0.1); }
+        .tool-btn.active { background: var(--accent); color: white; }
+        .tool-btn span { font-size: 8px; font-weight: 800; }
+        .tool-divider { width: 1px; height: 20px; background: #eee; margin: 0 4px; align-self: center; flex-shrink: 0; }
+
+        .side-panel { width: 380px; background: var(--panel); border-left: 1px solid var(--border); display: flex; flex-direction: column; height: 100%; flex-shrink: 0; }
+        .panel-content { flex: 1; padding: 25px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+        .section-card { background: #f8f9fc; border-radius: 18px; padding: 20px; margin-bottom: 20px; border: 1px solid var(--border); }
+        .section-title { font-size: 11px; font-weight: 900; color: var(--accent); margin-bottom: 12px; display: block; text-transform: uppercase; }
+
+        .control-item { margin-bottom: 12px; }
+        label { font-size: 10px; font-weight: 800; color: #777; display: block; margin-bottom: 6px; }
+        input[type="range"] { width: 100%; accent-color: var(--accent); }
+        select, input[type="text"], input[type="color"] { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; box-sizing: border-box; background: #fff; font-family: inherit;}
+
+        /* レイヤーリスト */
+        .layer-list { max-height: 250px; overflow-y: auto; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 5px; }
+        .layer-item { display: flex; align-items: center; gap: 8px; padding: 8px; background: #f9f9fb; border-radius: 8px; margin-bottom: 5px; border: 1px solid transparent; cursor: pointer; transition: 0.2s; }
+        .layer-item.selected { border-color: var(--accent); background: rgba(108, 125, 255, 0.05); }
+        .layer-thumb { width: 35px; height: 35px; object-fit: cover; border-radius: 4px; background: #eee; flex-shrink: 0; }
+        .layer-info { flex: 1; font-size: 11px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .ctrl-btn { background: #fff; border: 1px solid var(--border); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; font-size: 10px; transition: 0.2s; }
+        .ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+        .panel-footer { padding: 20px; border-top: 1px solid var(--border); background: #fff; flex-shrink: 0; text-align: center; }
+        .save-btn { width: 100%; background: var(--accent); color: white; border: none; padding: 15px; border-radius: 50px; font-weight: 900; font-size: 15px; cursor: pointer; }
+        .save-hint { font-size: 10px; color: #999; margin-top: 8px; font-weight: 700; }
+
+        /* モーダル画面 */
+        #saveModal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 5000; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(10px); }
+        #saveModal img { max-width: 100%; max-height: 70vh; border-radius: 10px; box-shadow: 0 0 30px rgba(0,0,0,0.5); }
+        #saveModal p { color: white; margin: 20px 0; font-weight: 800; text-align: center; line-height: 1.6; font-size: 14px; }
+
+        @media (max-width: 900px) {
+            main { flex-direction: column; overflow: hidden; }
+            .side-panel { width: 100%; flex: 1; border-left: none; overflow: hidden; }
+            .preview-area { height: 40vh; min-height: 350px; flex: none; border-bottom: 1px solid var(--border); padding: 10px; }
+            .quick-tools { border-radius: 30px; margin-top: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <button class="nav-trigger" id="navBtn"><span></span><span></span><span></span></button>
+        <a href="/index.html"><img src="/logo.png" alt="V-TOOLS" class="header-logo-img"></a>
+        <span class="version-tag">OHAV-STACKER v1.0</span>
+    </div>
+</header>
+
+<input type="file" id="imageAddInput" accept="image/*" multiple style="display:none;" onchange="handleAddImage(this)">
+
+<nav class="nav-menu" id="navMenu">
+    <ul class="nav-menu-list">
+        <li class="nav-menu-item"><a href="/index.html" class="nav-menu-link"><span class="nav-menu-label">TOP</span></a></li>
+        <li class="nav-menu-item"><a href="/watermark.html" class="nav-menu-link"><span class="nav-menu-label">WATERMARK-STUDIO</span><span class="nav-menu-desc">（透かし入れ）</span></a></li>
+        <li class="nav-menu-item"><a href="/stacker.html" class="nav-menu-link active"><span class="nav-menu-label">OHAV-STACKER</span><span class="nav-menu-desc">（画像重ね）</span></a></li>
+        <li class="nav-menu-item"><a href="/neta-maker.html" class="nav-menu-link"><span class="nav-menu-label">NETA-MAKER</span><span class="nav-menu-desc">（SNSネタ画像）</span></a></li>
+        <li class="nav-menu-item"><a href="/schedule/schedule.html" class="nav-menu-link"><span class="nav-menu-label">SCHEDULE-MAKER</span><span class="nav-menu-desc">（配信スケジュール）</span></a></li>
+    </ul>
+</nav>
+
+<main id="mainLayout">
+    <section class="preview-area">
+        <div class="canvas-container"><canvas id="canvas" tabindex="0"></canvas></div>
+        <div class="quick-tools">
+            <button class="tool-btn active" id="tool-select" onclick="setTool('select')">
+                <svg viewBox="0 0 24 24" stroke="currentColor"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+                <span>選択</span>
+            </button>
+            <div class="tool-divider"></div>
+            <button class="tool-btn" onclick="document.getElementById('imageAddInput').click()">
+                <svg viewBox="0 0 24 24" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+                <span>画像追加</span>
+            </button>
+            <div class="tool-divider"></div>
+            <button class="tool-btn" onclick="resetCanvas()">
+                <svg viewBox="0 0 24 24" stroke="currentColor"><path d="M23 4v6h-6M1 20v-6h6"/></svg>
+                <span>初期化</span>
+            </button>
+        </div>
+    </section>
+
+    <aside class="side-panel" id="sidePanel">
+        <div class="panel-content">
+            <div class="section-card">
+                <span class="section-title">01. Canvas Setting</span>
+                <div class="control-item" style="margin-bottom:0;">
+                    <label>キャンバスサイズ</label>
+                    <select id="canvasSize">
+                        <option value="auto" selected>一番下の画像に合わせる</option>
+                        <option value="1920x1080">1920x1080 (16:9)</option>
+                        <option value="1080x1920">1080x1920 (9:16)</option>
+                        <option value="1080x1080">1080x1080 (1:1)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <span class="section-title">02. Layers</span>
+                <div class="layer-list" id="layerList"></div>
+            </div>
+            
+            <div id="layerControls" class="section-card" style="display:none;">
+                <span class="section-title">03. Edit Layer</span>
+                <div class="control-item" style="margin-bottom:0;">
+                    <label>不透明度</label>
+                    <input type="range" id="layerOpacity" min="0" max="100" oninput="updateLayerOpacity()">
+                </div>
+            </div>
+            <div style="height:50px;"></div>
+        </div>
+        <div class="panel-footer">
+            <button class="save-btn" onclick="generateSavePreview()">画像を保存する</button>
+            <div class="save-hint">スマホはボタン後に画像を「長押し」して保存</div>
+        </div>
+    </aside>
+</main>
+
+<div id="saveModal">
+    <img id="saveImgPreview" src="" alt="Save Preview">
+    <p>画像を長押しして<br>「"写真"に保存」を選択してください</p>
+    <button class="save-btn" style="width:200px;" onclick="closeSaveModal()">キャンセル</button>
+</div>
+
+<script>
+    const canvas = document.getElementById('canvas'), ctx = canvas.getContext('2d');
+    const navBtn = document.getElementById('navBtn'), navMenu = document.getElementById('navMenu');
+    let layers = [], selectedIdx = -1;
+    let isDragging = false, isResizing = false, isRotating = false, startAngle = 0;
+
+    navBtn.onclick = (e) => { e.stopPropagation(); navBtn.classList.toggle('active'); navMenu.classList.toggle('active'); };
+    document.addEventListener('click', (e) => { if (navMenu.classList.contains('active') && !navMenu.contains(e.target)) { navBtn.classList.remove('active'); navMenu.classList.remove('active'); } });
+
+    function setTool(tool) {
+        document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('tool-select').classList.add('active');
+    }
+
+    canvas.width = 1280; canvas.height = 720;
+
+    // --- 修正：キャンバスサイズ変更時、全レイヤーの座標を補正する ---
+    function applyAutoCanvasSize() {
+        if (document.getElementById('canvasSize').value === 'auto') {
+            const bottomImgLayer = layers.find(l => l.type === 'image' || l.type === undefined);
+            const oldW = canvas.width;
+            const oldH = canvas.height;
+            
+            if (bottomImgLayer) {
+                canvas.width = bottomImgLayer.img.width;
+                canvas.height = bottomImgLayer.img.height;
+            } else {
+                canvas.width = 1280; 
+                canvas.height = 720;
+            }
+            
+            const dx = (canvas.width - oldW) / 2;
+            const dy = (canvas.height - oldH) / 2;
+            
+            layers.forEach(l => {
+                if (l !== bottomImgLayer) {
+                    l.x += dx;
+                    l.y += dy;
+                }
+            });
+            
+            if (bottomImgLayer) {
+                bottomImgLayer.w = canvas.width;
+                bottomImgLayer.h = canvas.height;
+                bottomImgLayer.x = canvas.width / 2;
+                bottomImgLayer.y = canvas.height / 2;
+                bottomImgLayer.rotation = 0;
+            }
+        }
+    }
+
+    document.getElementById('canvasSize').addEventListener('change', (e) => {
+        const mode = e.target.value;
+        const oldW = canvas.width;
+        const oldH = canvas.height;
+        
+        if (mode === '1920x1080') { canvas.width = 1920; canvas.height = 1080; }
+        else if (mode === '1080x1920') { canvas.width = 1080; canvas.height = 1920; }
+        else if (mode === '1080x1080') { canvas.width = 1080; canvas.height = 1080; }
+        else if (mode === 'auto') {
+            applyAutoCanvasSize();
+            draw();
+            return;
+        }
+        
+        const dx = (canvas.width - oldW) / 2;
+        const dy = (canvas.height - oldH) / 2;
+        
+        layers.forEach(l => {
+            l.x += dx;
+            l.y += dy;
+        });
+        
+        draw();
+    });
+
+    function draw() {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        
+        // 透過PNGが白塗りされないように削除しました
+        // ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,canvas.width,canvas.height);
+        
+        layers.forEach((l, idx) => {
+            ctx.save();
+            ctx.translate(l.x, l.y);
+            ctx.rotate(l.rotation || 0);
+            ctx.globalAlpha = l.opacity / 100;
+            ctx.drawImage(l.img, -l.w/2, -l.h/2, l.w, l.h);
+            
+            if (idx === selectedIdx) {
+                ctx.globalAlpha = 1.0;
+                ctx.strokeStyle = "#6c7dff"; ctx.lineWidth = 4;
+                ctx.strokeRect(-l.w/2-4, -l.h/2-4, l.w+8, l.h+8);
+                
+                ctx.fillStyle = "#6c7dff"; ctx.fillRect(l.w/2 - 6, l.h/2 - 6, 16, 16); 
+                ctx.beginPath(); ctx.arc(l.w/2 + 8, -l.h/2 - 8, 12, 0, Math.PI*2); ctx.fill(); 
+            }
+            ctx.restore();
+        });
+        
+        renderLayerList();
+    }
+
+    function handleAddImage(input) {
+        if (!input.files || input.files.length === 0) return;
+        
+        const files = Array.from(input.files).slice(0, 5);
+        let loadedCount = 0;
+        
+        files.forEach((file, index) => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const sizeMode = document.getElementById('canvasSize').value;
+                    const isFirstImage = layers.filter(l => l.type === 'image' || l.type === undefined).length === 0;
+
+                    if (sizeMode === 'auto' && isFirstImage) {
+                        canvas.width = img.width;
+                        canvas.height = img.height;
+                        layers.push({ 
+                            id: Date.now() + Math.random(),
+                            name: file.name, img, type: 'image',
+                            x: canvas.width/2, y: canvas.height/2, 
+                            w: img.width, h: img.height, 
+                            rotation: 0, opacity: 100, ratio: img.width/img.height 
+                        });
+                    } else {
+                        const scale = Math.min(canvas.width*0.5/img.width, canvas.height*0.5/img.height, 1);
+                        const offset = index * 25;
+                        layers.push({ 
+                            id: Date.now() + Math.random(),
+                            name: file.name, img, type: 'image',
+                            x: canvas.width/2 + offset, y: canvas.height/2 + offset, 
+                            w: img.width*scale, h: img.height*scale, 
+                            rotation: 0, opacity: 100, ratio: img.width/img.height 
+                        });
+                    }
+                    
+                    loadedCount++;
+                    if (loadedCount === files.length) {
+                        selectedIdx = layers.length - 1;
+                        syncUI(); draw();
+                    }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+        input.value = ""; 
+    }
+
+    function renderLayerList() {
+        const list = document.getElementById('layerList');
+        list.innerHTML = '';
+        if (layers.length === 0) {
+            list.innerHTML = '<div style="padding:15px; text-align:center; color:#999; font-size:11px; font-weight:700;">画像を追加してください</div>';
+            return;
+        }
+
+        [...layers].reverse().forEach((l, revIdx) => {
+            const actualIdx = layers.length - 1 - revIdx;
+            const item = document.createElement('div');
+            item.className = `layer-item ${actualIdx === selectedIdx ? 'selected' : ''}`;
+            item.onclick = () => { selectedIdx = actualIdx; syncUI(); draw(); };
+            
+            item.innerHTML = `
+                <img src="${l.img.src}" class="layer-thumb">
+                <div class="layer-info">${l.name}</div>
+                <div style="display:flex; gap:4px;">
+                    <button class="ctrl-btn" onclick="moveLayer(${actualIdx}, 1); event.stopPropagation();">▲</button>
+                    <button class="ctrl-btn" onclick="moveLayer(${actualIdx}, -1); event.stopPropagation();">▼</button>
+                    <button class="ctrl-btn" style="background:#ff5c5c; color:#fff; border:none;" onclick="deleteLayer(${actualIdx}); event.stopPropagation();">✕</button>
+                </div>
+            `;
+            list.appendChild(item);
+        });
+    }
+
+    function moveLayer(idx, dir) {
+        const targetIdx = idx + dir;
+        if (targetIdx >= 0 && targetIdx < layers.length) {
+            const temp = layers[idx];
+            layers[idx] = layers[targetIdx];
+            layers[targetIdx] = temp;
+            if (selectedIdx === idx) selectedIdx = targetIdx;
+            else if (selectedIdx === targetIdx) selectedIdx = idx;
+            
+            applyAutoCanvasSize();
+            draw();
+        }
+    }
+
+    function deleteLayer(idx) {
+        layers.splice(idx, 1);
+        if (selectedIdx === idx) selectedIdx = -1;
+        else if (selectedIdx > idx) selectedIdx--;
+        
+        applyAutoCanvasSize();
+        syncUI(); draw();
+    }
+
+    function syncUI() {
+        const l = layers[selectedIdx];
+        document.getElementById('layerControls').style.display = l ? 'block' : 'none';
+        if (l) {
+            document.getElementById('layerOpacity').value = l.opacity;
+        }
+    }
+
+    function updateLayerOpacity() {
+        if (selectedIdx !== -1) {
+            layers[selectedIdx].opacity = document.getElementById('layerOpacity').value;
+            draw();
+        }
+    }
+
+    const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: (cx - rect.left) * (canvas.width / rect.width), y: (cy - rect.top) * (canvas.height / rect.height) };
+    };
+
+    canvas.onmousedown = canvas.ontouchstart = (e) => {
+        const p = getPos(e);
+        if (selectedIdx !== -1) {
+            const l = layers[selectedIdx];
+            const dx = p.x - l.x, dy = p.y - l.y, px = dx * Math.cos(-(l.rotation || 0)) - dy * Math.sin(-(l.rotation || 0)), py = dx * Math.sin(-(l.rotation || 0)) + dy * Math.cos(-(l.rotation || 0));
+            if (Math.hypot(px - (l.w/2 + 8), py - (-l.h/2 - 8)) < 40) { isRotating = true; startAngle = Math.atan2(dy, dx) - (l.rotation || 0); return; }
+            if (Math.hypot(px - (l.w/2), py - (l.h/2)) < 40) { isResizing = true; return; }
+        }
+        
+        for (let i = layers.length - 1; i >= 0; i--) {
+            const l = layers[i];
+            const dx = p.x - l.x, dy = p.y - l.y, px = dx * Math.cos(-(l.rotation || 0)) - dy * Math.sin(-(l.rotation || 0)), py = dx * Math.sin(-(l.rotation || 0)) + dy * Math.cos(-(l.rotation || 0));
+            if (px > -l.w/2 && px < l.w/2 && py > -l.h/2 && py < l.h/2) {
+                selectedIdx = i; isDragging = true; syncUI(); draw(); return;
+            }
+        }
+        selectedIdx = -1; syncUI(); draw();
+    };
+
+    window.onmousemove = window.ontouchmove = (e) => {
+        if (!isDragging && !isResizing && !isRotating) return;
+        const p = getPos(e); const l = layers[selectedIdx];
+        if (isDragging) { 
+            l.x = p.x; l.y = p.y; 
+        }
+        else if (isResizing) {
+            const dx = p.x - l.x, dy = p.y - l.y, px = dx * Math.cos(-(l.rotation || 0)) - dy * Math.sin(-(l.rotation || 0)), py = dx * Math.sin(-(l.rotation || 0)) + dy * Math.cos(-(l.rotation || 0));
+            if (l.ratio) { 
+                const d = Math.sqrt(px*px+py*py), cd = Math.sqrt((l.w/2)**2+(l.h/2)**2); 
+                l.w *= d/cd; l.h *= d/cd; 
+            } else { 
+                l.w = Math.max(20, px * 2); l.h = Math.max(20, py * 2); 
+            }
+        } else if (isRotating) { 
+            l.rotation = Math.atan2(p.y - l.y, p.x - l.x) - startAngle; 
+        }
+        draw();
+    };
+    
+    window.onmouseup = window.ontouchend = () => { isDragging = isResizing = isRotating = false; };
+
+    function generateSavePreview() {
+        selectedIdx = -1; draw();
+        const dataUrl = canvas.toDataURL("image/png");
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+        
+        if (isMobile) {
+            document.getElementById('saveImgPreview').src = dataUrl;
+            document.getElementById('saveModal').style.display = 'flex';
+        } else {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const date = String(now.getDate()).padStart(2, '0');
+            const hour = String(now.getHours()).padStart(2, '0');
+            const min = String(now.getMinutes()).padStart(2, '0');
+            const sec = String(now.getSeconds()).padStart(2, '0');
+            const fileName = `STACKER_${year}_${month}_${date}_${hour}_${min}_${sec}.png`;
+            
+            const link = document.createElement('a'); 
+            link.download = fileName; 
+            link.href = dataUrl; 
+            link.click(); 
+        }
+    }
+    
+    function closeSaveModal() { document.getElementById('saveModal').style.display = 'none'; }
+    function resetCanvas() { if(confirm('初期化しますか？')){ layers=[]; selectedIdx=-1; draw(); } }
+
+    draw();
+</script>
+</body>
+</html>

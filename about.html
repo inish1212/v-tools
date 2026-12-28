@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RHLM385CRF"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-RHLM385CRF');</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3226915964315740" crossorigin="anonymous"></script>
+    <link rel="icon" href="./fabicon.png?v=1" type="image/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ABOUT / 運営者情報 | V-Tools</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&family=Quicksand:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #6c7dff; --bg: #f4f5f7; --panel: #ffffff; --text: #33334e; --text-sub: #86868b; --border: #e1e1e8; --glass-bg: rgba(255, 255, 255, 0.6); --glass-border: rgba(255, 255, 255, 0.4); --blur: 20px; }
+        body { font-family: 'Quicksand', 'Noto Sans JP', sans-serif; background: var(--bg); color: var(--text); margin: 0; display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; }
+        header { background: var(--glass-bg); backdrop-filter: blur(var(--blur)); -webkit-backdrop-filter: blur(var(--blur)); padding: 0 40px; height: 80px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--glass-border); box-sizing: border-box; }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .header-logo-img { height: 32px; width: auto; cursor: pointer; transition: 0.3s; }
+        .header-logo-img:hover { opacity: 0.7; }
+        .nav-trigger { border: none; background: none; cursor: pointer; padding: 10px; display: flex; flex-direction: column; gap: 5px; z-index: 2100; }
+        .nav-trigger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s; }
+        .nav-trigger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .nav-trigger.active span:nth-child(2) { opacity: 0; }
+        .nav-trigger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+        
+        .nav-menu { position: fixed; top: 0; left: 0; width: 300px; height: 100vh; background: #fff; transform: translateX(-100%); transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); z-index: 2000; padding: 100px 25px 40px; box-shadow: 20px 0 60px rgba(0,0,0,0.05); box-sizing: border-box; overflow-y: auto; }
+        .nav-menu.active { transform: translateX(0); }
+        .nav-menu-list { list-style: none; padding: 0; margin: 0; }
+        .nav-menu-item { margin-bottom: 12px; }
+        .nav-menu-link { display: block; padding: 15px 20px; color: var(--text); text-decoration: none; border-radius: 15px; transition: 0.2s; }
+        .nav-menu-link:hover { background: #f5f5f7; color: var(--accent); }
+        .nav-menu-link.active { background: rgba(108, 125, 255, 0.08); color: var(--accent); }
+        .nav-menu-label { display: block; font-weight: 800; font-size: 14px; }
+        .nav-menu-desc { display: block; font-size: 10px; font-weight: 700; opacity: 0.5; margin-top: 3px; }
+        
+        main { flex: 1; padding: 60px 20px; display: flex; justify-content: center; }
+        .document-container { background: #fff; max-width: 800px; width: 100%; border-radius: 20px; padding: 50px; box-shadow: 0 10px 40px rgba(0,0,0,0.03); border: 1px solid var(--border); box-sizing: border-box; }
+        .doc-title { font-size: 28px; font-weight: 900; color: var(--accent); text-align: center; margin-bottom: 40px; padding-bottom: 20px; border-bottom: 2px solid #f0f0f5; }
+        
+        .info-box { background: #f8f9fc; border: 1px solid var(--border); border-radius: 12px; padding: 30px; margin-bottom: 40px; }
+        .info-row { display: flex; margin-bottom: 15px; border-bottom: 1px dashed #eee; padding-bottom: 15px; }
+        .info-row:last-child { margin-bottom: 0; border-bottom: none; padding-bottom: 0; }
+        .info-label { width: 120px; font-weight: 900; color: var(--accent); font-size: 14px; flex-shrink: 0; }
+        .info-value { font-size: 14px; color: var(--text); font-weight: 700; line-height: 1.6; }
+        .info-value a { color: var(--accent); text-decoration: none; transition: 0.2s; }
+        .info-value a:hover { opacity: 0.7; }
+        
+        .doc-section h2 { font-size: 18px; font-weight: 900; color: var(--text); border-left: 4px solid var(--accent); padding-left: 12px; margin-bottom: 20px; }
+        .doc-section p { font-size: 15px; line-height: 1.8; color: #444; margin-bottom: 15px; font-weight: 600; }
+        
+        .contact-box { text-align: center; padding: 40px 20px; border: 2px dashed var(--accent); border-radius: 15px; background: rgba(108, 125, 255, 0.02); }
+        .contact-box p { font-size: 14px; line-height: 1.8; color: #555; margin-bottom: 25px; font-weight: 700; }
+        .contact-btn { display: inline-block; background: var(--accent); color: white; padding: 15px 40px; border-radius: 50px; font-weight: 900; text-decoration: none; box-shadow: 0 10px 20px rgba(108, 125, 255, 0.3); transition: 0.3s; }
+        .contact-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(108, 125, 255, 0.4); }
+
+        .site-footer { background: #fff; padding: 80px 40px 40px; border-top: 1px solid #f0f0f5; margin-top: auto; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; }
+        .f-logo { height: 28px; margin-bottom: 10px; }
+        .tagline { font-size: 11px; font-weight: 800; color: #a1a1a6; text-transform: uppercase; }
+        .f-nav { display: flex; flex-wrap: wrap; gap: 60px; }
+        .nav-col { display: flex; flex-direction: column; gap: 10px; }
+        .nav-label { font-size: 10px; font-weight: 900; color: var(--accent); margin-bottom: 5px; }
+        .f-nav a { text-decoration: none; color: #1d1d1f; font-size: 13px; font-weight: 700; transition: 0.2s; }
+        .f-nav a:hover { color: var(--accent); }
+        .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 30px; border-top: 1px solid #f5f5f7; display: flex; justify-content: center; }
+        .copy { font-size: 11px; font-weight: 700; color: #d2d2d7; }
+
+        @media (max-width: 850px) { 
+            header { padding: 0 20px; height: 70px; } 
+            .header-logo-img { height: 28px; } 
+            .document-container { padding: 30px 20px; } 
+            .doc-title { font-size: 22px; margin-bottom: 30px; } 
+            .info-row { flex-direction: column; gap: 5px; } 
+            .info-label { width: 100%; } 
+            .doc-section p { font-size: 14px; }
+            .site-footer { padding: 50px 20px 30px; } 
+            .f-nav { gap: 30px; width: 100%; justify-content: space-between; } 
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="header-left">
+        <button class="nav-trigger" id="navBtn"><span></span><span></span><span></span></button>
+        <img src="./logo.png" alt="V-TOOLS" class="header-logo-img" onclick="location.href='./index.html'">
+    </div>
+    <div style="font-size: 10px; color: var(--text-sub); font-weight: 800; letter-spacing: 0.3em;">Power to VTuber</div>
+</header>
+
+<nav class="nav-menu" id="navMenu">
+    <ul class="nav-menu-list">
+        <li class="nav-menu-item"><a href="./index.html" class="nav-menu-link"><span class="nav-menu-label">TOP</span></a></li>
+        <li class="nav-menu-item"><a href="./watermark.html" class="nav-menu-link"><span class="nav-menu-label">WATERMARK-STUDIO</span><span class="nav-menu-desc">（透かし入れ）</span></a></li>
+        <li class="nav-menu-item"><a href="./stacker.html" class="nav-menu-link"><span class="nav-menu-label">OHAV-STACKER</span><span class="nav-menu-desc">（画像重ね）</span></a></li>
+        <li class="nav-menu-item"><a href="./neta-maker.html" class="nav-menu-link"><span class="nav-menu-label">NETA-MAKER</span><span class="nav-menu-desc">（SNSネタ画像）</span></a></li>
+        <li class="nav-menu-item"><a href="./schedule/schedule.html" class="nav-menu-link"><span class="nav-menu-label">SCHEDULE-MAKER</span><span class="nav-menu-desc">（配信スケジュール）</span></a></li>
+        <li class="nav-menu-item" style="margin-top: 15px; border-top: 1px solid var(--border); padding-top: 15px;">
+            <a href="https://ininini.booth.pm/" target="_blank" rel="noopener noreferrer" class="nav-menu-link" style="background: #f8f9fc;">
+                <span class="nav-menu-label" style="color: var(--text);">BOOTH Store ↗</span>
+                <span class="nav-menu-desc" style="color: var(--text-sub);">配信サムネイルなどの素材置き場</span>
+            </a>
+        </li>
+    </ul>
+</nav>
+
+<main>
+    <div class="document-container">
+        <h1 class="doc-title">ABOUT / 運営者情報</h1>
+        
+        <div class="info-box">
+            <div class="info-row">
+                <div class="info-label">サイト名</div>
+                <div class="info-value">V-Tools</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">サイトURL</div>
+                <div class="info-value">https://v-tools.jp/</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">運営者</div>
+                <div class="info-value">
+                    <a href="https://x.com/ININIinNINI" target="_blank" rel="noopener noreferrer">沙雨イニ(SHAW INI) (@ININIinNINI)</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="doc-section">
+            <h2>V-TOOLS 開発の背景と想い</h2>
+            <p>VTuberの皆さんの活動は、日々の配信だけでなく、企画、サムネイル作成、スケジュール管理、SNSでの告知など……表からは見えない作業が本当にたくさんあります。</p>
+            <p>「もっと手軽に、綺麗な告知画像を作れたら」<br>「少しでも作業の負担を減らして、その分を配信やファンとの交流、そして休む時間に使ってほしい」</p>
+            <p>そんな想いから、この『V-Tools』を立ち上げました。</p>
+            <p>重い画像編集ソフトを開かなくても、スマホやブラウザから直感的にサクッと使える。<br>そんな「忙しいVTuberさんのための頼れる時短ツール」を目指して、今後もアップデートを続けていきます。<br>皆さまの日々の活動に、少しでもお役立ていただけたら嬉しいです！</p>
+        </div>
+
+        <div class="doc-section" style="margin-top: 60px;">
+            <h2>お問い合わせ</h2>
+            <div class="contact-box">
+                <p>ツールに関する不具合のご報告、機能追加のご要望などは、<br>専用のお問い合わせページよりお気軽にご連絡ください。</p>
+                <a href="https://v-tools.jp/contact.html" class="contact-btn">お問い合わせページを開く ↗</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <img src="./logo.png" alt="V-TOOLS" class="f-logo">
+            <p class="tagline">Creative Suite for Next Generation</p>
+        </div>
+        <nav class="f-nav">
+            <div class="nav-col">
+                <span class="nav-label">HOME</span>
+                <a href="./index.html">Top Page</a>
+            </div>
+            <div class="nav-col">
+                <span class="nav-label">TOOLS</span>
+                <a href="./watermark.html">Watermark</a>
+                <a href="./stacker.html">Stacker</a>
+            </div>
+            <div class="nav-col">
+                <span class="nav-label">CREATIVE</span>
+                <a href="./neta-maker.html">Neta-Maker</a>
+                <a href="./schedule/schedule.html">Schedule</a>
+            </div>
+            <div class="nav-col">
+                <span class="nav-label">OFFICIAL</span>
+                <a href="https://ininini.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH Store ↗</a>
+            </div>
+            <div class="nav-col">
+                <span class="nav-label">SUPPORT</span>
+                <a href="./faq.html">FAQ</a>
+                <a href="./about.html">About</a>
+                <a href="./contact.html">Contact</a>
+            </div>
+            <div class="nav-col">
+                <span class="nav-label">LEGAL</span>
+                <a href="./terms.html">Terms of Service</a>
+                <a href="./policy.html">Privacy Policy</a>
+            </div>
+        </nav>
+    </div>
+    <div class="footer-bottom"><p class="copy">&copy; 2026 V-TOOLS. / TOKYO, JAPAN.</p></div>
+</footer>
+
+<script>
+    const navBtn = document.getElementById('navBtn'), navMenu = document.getElementById('navMenu');
+    navBtn.onclick = (e) => { e.stopPropagation(); navBtn.classList.toggle('active'); navMenu.classList.toggle('active'); };
+    document.addEventListener('click', (e) => { if (navMenu.classList.contains('active') && !navMenu.contains(e.target) && e.target !== navBtn) { navBtn.classList.remove('active'); navMenu.classList.remove('active'); } });
+</script>
+</body>
+</html>
