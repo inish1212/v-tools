@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta property="og:site_name" content="V-Tools">
+<meta property="og:title" content="V-Tools | 忙しいVTuberのためのクリエイティブツール集">
+<meta property="og:description" content="配信スケジュール作成、透かし入れ、告知画像制作など、VTuberの活動をより便利に、より楽しく。登録不要・無料で使えるツール群。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://v-tools.jp/">
+<meta property="og:image" content="https://v-tools.jp/index-banner.png"> <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="V-Tools | 忙しいVTuberのためのクリエイティブツール集">
+<meta name="twitter:description" content="スケジュール制作や透かし入れなど、VTuber活動に欠かせないツールが勢揃い。">
+<meta name="twitter:image" content="https://v-tools.jp/index-banner.png">
+
+    <link rel="canonical" href="https://v-tools.jp/">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RHLM385CRF"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-RHLM385CRF');</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3226915964315740" crossorigin="anonymous"></script>
+    <link rel="icon" href="./fabicon.png?v=1" type="image/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V-Tools | 忙しいVTuberのためのクリエィティブ・ツール集</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&family=Quicksand:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --accent: #6c7dff; 
+            --accent-glow: rgba(108, 125, 255, 0.2);
+            --bg: #ffffff;
+            --bg-sub: #fbfbfd;
+            --text: #1d1d1f;
+            --text-sub: #86868b;
+            --glass-bg: rgba(255, 255, 255, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --blur: 20px;
+        }
+
+        body { font-family: 'Quicksand', 'Noto Sans JP', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 0; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+        
+        header { 
+            background: var(--glass-bg); backdrop-filter: blur(var(--blur)); -webkit-backdrop-filter: blur(var(--blur));
+            padding: 0 40px; height: 80px; 
+            display: flex; justify-content: space-between; align-items: center; 
+            position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--glass-border); box-sizing: border-box;
+        }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .header-logo-img { height: 32px; width: auto; cursor: pointer; transition: 0.3s; }
+        .header-logo-img:hover { opacity: 0.7; }
+
+        .nav-trigger { border: none; background: none; cursor: pointer; padding: 10px; display: flex; flex-direction: column; gap: 5px; z-index: 2100; }
+        .nav-trigger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s; }
+        .nav-trigger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .nav-trigger.active span:nth-child(2) { opacity: 0; }
+        .nav-trigger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        .nav-menu { position: fixed; top: 0; left: 0; width: 300px; height: 100vh; background: #fff; transform: translateX(-100%); transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); z-index: 2000; padding: 100px 25px 40px; box-shadow: 20px 0 60px rgba(0,0,0,0.05); box-sizing: border-box; overflow-y: auto; }
+        .nav-menu.active { transform: translateX(0); }
+        .nav-menu-list { list-style: none; padding: 0; margin: 0; }
+        .nav-menu-item { margin-bottom: 12px; }
+        .nav-menu-link { display: block; padding: 15px 20px; color: var(--text); text-decoration: none; border-radius: 15px; transition: 0.2s; }
+        .nav-menu-link:hover { background: #f5f5f7; color: var(--accent); }
+        .nav-menu-link.active { background: rgba(108, 125, 255, 0.08); color: var(--accent); }
+        .nav-menu-label { display: block; font-weight: 800; font-size: 14px; }
+        .nav-menu-desc { display: block; font-size: 10px; font-weight: 700; opacity: 0.5; margin-top: 3px; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px; box-sizing: border-box; }
+
+        .hero-section { width: 100%; margin-bottom: 40px; text-align: center; }
+        .hero-banner-wrapper { 
+            display: block; width: 100%; border-radius: 30px; overflow: hidden; aspect-ratio: 21 / 8; 
+            box-shadow: 0 40px 100px var(--accent-glow); border: 1px solid rgba(108, 125, 255, 0.1); background: #fff;
+        }
+        .hero-banner-img { width: 100%; height: 100%; object-fit: cover; }
+
+        .news-container { max-width: 900px; margin: 0 auto 60px; padding: 20px; background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(10px); border-radius: 20px; border: 1px solid rgba(108, 125, 255, 0.1); }
+        .news-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 15px; border-left: 4px solid var(--accent); padding-left: 10px; }
+        .news-title { font-size: 18px; font-weight: 800; color: var(--text); }
+        .news-sub { font-size: 11px; color: #888; font-weight: 700; }
+        .news-list { list-style: none; padding: 0; margin: 0; }
+        .news-item { display: flex; align-items: center; padding: 12px 10px; border-bottom: 1px dashed #eee; font-size: 14px; cursor: pointer; transition: 0.2s; }
+        .news-item:hover { background: rgba(108, 125, 255, 0.05); }
+        .news-date { font-weight: 700; color: #aaa; min-width: 90px; }
+        .news-badge { font-size: 9px; font-weight: 900; padding: 2px 8px; border-radius: 4px; margin: 0 15px; background: #eee; color: #888; }
+        .news-badge.new { background: #ff6b6b; color: white; }
+        .news-badge.update { background: var(--accent); color: white; }
+        .news-arrow { margin-left: auto; color: var(--accent); font-weight: 800; opacity: 0.3; }
+
+        .booth-banner {
+            display: flex; max-width: 900px; margin: 0 auto 40px;
+            background: #f8f9fc; border: 1px solid var(--border);
+            border-radius: 12px; padding: 15px 20px; text-decoration: none;
+            transition: 0.3s; align-items: center; gap: 15px;
+        }
+        .booth-banner:hover { background: #f0f2f8; border-color: var(--accent); }
+        .booth-badge { background: var(--text-sub); color: #fff; font-size: 9px; font-weight: 900; padding: 4px 10px; border-radius: 4px; flex-shrink: 0; }
+        .booth-text { font-size: 13px; font-weight: 700; color: var(--text); flex: 1; }
+        .booth-arrow { font-weight: 900; color: #ccc; font-size: 16px; flex-shrink: 0; transition: 0.3s; }
+        .booth-banner:hover .booth-arrow { color: var(--accent); transform: translateX(3px); }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; z-index: 3000; }
+        .modal-content { background: white; width: 90%; max-width: 600px; padding: 40px; border-radius: 30px; position: relative; animation: modalIn 0.3s ease; }
+        @keyframes modalIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .close-btn { position: absolute; top: 20px; right: 25px; font-size: 30px; cursor: pointer; color: #aaa; }
+        .modal-meta { display: flex; gap: 10px; align-items: center; margin-bottom: 15px; font-size: 14px; font-weight: 700; color: #888; }
+        #modalTitle { margin-top: 0; font-size: 22px; font-weight: 900; line-height: 1.4; border-bottom: 2px solid #f0f0f5; padding-bottom: 15px; }
+        .modal-body { font-size: 15px; line-height: 1.8; color: #444; margin-top: 20px; }
+
+        .gallery-list {
+            list-style: none; padding: 0; margin: 0;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 40px;
+        }
+
+        .gallery-card { position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid #eee; transition: 0.5s; background: var(--bg-sub); }
+        .gallery-card:hover { transform: translateY(-10px); box-shadow: 0 40px 80px var(--accent-glow); }
+        
+        .card-link { display: block; width: 100%; height: 100%; text-decoration: none; position: relative; }
+        .item-banner { width: 100%; height: 100%; object-fit: cover; transition: 0.8s; display: block; }
+        .gallery-card:hover .item-banner { transform: scale(1.05); opacity: 0.5; }
+
+        .item-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(108, 125, 255, 0.95) 0%, rgba(108, 125, 255, 0.3) 60%, transparent 100%);
+            display: flex; flex-direction: column; justify-content: flex-end;
+            padding: 35px; opacity: 0; transition: 0.4s; z-index: 5;
+        }
+        .gallery-card:hover .item-overlay { opacity: 1; }
+
+        .item-title { font-size: 24px; font-weight: 800; color: white; margin: 0 0 10px 0; }
+        .item-desc { font-size: 14px; color: rgba(255, 255, 255, 0.95); line-height: 1.7; margin: 0; }
+        .item-badge { position: absolute; top: 25px; left: 25px; z-index: 10; background: white; color: var(--accent); padding: 7px 16px; border-radius: 50px; font-size: 10px; font-weight: 800; border: 1px solid #eee; }
+
+        .mega-typo-container { padding: 200px 0 100px; background: #fff; overflow: hidden; position: relative; }
+        .mega-typo-inner { display: flex; flex-direction: column; text-align: center; position: relative; z-index: 2; }
+        .outline-grey { font-size: 13vw; font-weight: 900; color: transparent; -webkit-text-stroke: 1px #e1e1e8; opacity: 0.8; }
+
+        .site-footer { background: #fff; padding: 80px 40px 40px; border-top: 1px solid #f0f0f5; margin-top: 60px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; }
+        .f-logo { height: 28px; margin-bottom: 10px; }
+        .tagline { font-size: 11px; font-weight: 800; color: #a1a1a6; text-transform: uppercase; }
+        .f-nav { display: flex; gap: 60px; flex-wrap: wrap; }
+        .nav-col { display: flex; flex-direction: column; gap: 10px; }
+        .nav-label { font-size: 10px; font-weight: 900; color: var(--accent); margin-bottom: 5px; }
+        .f-nav a { text-decoration: none; color: #1d1d1f; font-size: 13px; font-weight: 700; transition: 0.2s; }
+        .f-nav a:hover { color: var(--accent); }
+        .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 30px; border-top: 1px solid #f5f5f7; display: flex; justify-content: center; }
+        .copy { font-size: 11px; font-weight: 700; color: #d2d2d7; }
+
+        @media (max-width: 850px) {
+            header { padding: 0 20px; height: 70px; }
+            .header-logo-img { height: 28px; }
+            .container { padding: 20px; }
+            
+            .news-container { margin-bottom: 30px; padding: 15px; border-radius: 12px; }
+            .news-title { font-size: 15px; }
+            .news-sub { font-size: 10px; }
+            .news-item { font-size: 12px; padding: 10px 5px; }
+            .news-date { min-width: 75px; font-size: 11px; }
+            .news-badge { margin: 0 8px; font-size: 8px; padding: 2px 6px; }
+            .news-text { line-height: 1.4; }
+
+            .booth-banner { padding: 10px 12px; gap: 10px; border-radius: 8px; margin-bottom: 30px; align-items: flex-start; }
+            .booth-badge { font-size: 8px; padding: 3px 6px; margin-top: 3px; }
+            .booth-text { font-size: 11px; line-height: 1.5; }
+            .booth-arrow { font-size: 14px; margin-top: 1px; }
+
+            .gallery-list { grid-template-columns: 1fr; gap: 25px; }
+            .item-overlay { opacity: 1; background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 100%); padding: 20px; }
+            
+            /* --- 修正：スマホ時のフッターをグリッド（2列）にして綺麗に整列 --- */
+            .site-footer { padding: 50px 20px 30px; }
+            .footer-content { flex-direction: column; align-items: flex-start; gap: 40px; }
+            .f-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 35px 20px; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <button class="nav-trigger" id="navBtn"><span></span><span></span><span></span></button>
+        <img src="./logo.png" alt="V-TOOLS" class="header-logo-img" onclick="location.href='/'">
+    </div>
+    <div style="font-size: 10px; color: var(--text-sub); font-weight: 800; letter-spacing: 0.3em;">Power to VTuber</div>
+</header>
+
+<nav class="nav-menu" id="navMenu">
+    <ul class="nav-menu-list">
+        <li class="nav-menu-item"><a href="/" class="nav-menu-link active"><span class="nav-menu-label">TOP</span></a></li>
+        <li class="nav-menu-item"><a href="./watermark.html" class="nav-menu-link"><span class="nav-menu-label">WATERMARK-STUDIO</span><span class="nav-menu-desc">（透かし入れ）</span></a></li>
+        <li class="nav-menu-item"><a href="./stacker.html" class="nav-menu-link"><span class="nav-menu-label">OHAV-STACKER</span><span class="nav-menu-desc">（画像重ね）</span></a></li>
+        <li class="nav-menu-item"><a href="./neta-maker.html" class="nav-menu-link"><span class="nav-menu-label">NETA-MAKER</span><span class="nav-menu-desc">（SNSネタ画像）</span></a></li>
+        <li class="nav-menu-item"><a href="./schedule/schedule.html" class="nav-menu-link"><span class="nav-menu-label">SCHEDULE-MAKER</span><span class="nav-menu-desc">（配信スケジュール）</span></a></li>
+        
+        <li class="nav-menu-item" style="margin-top: 15px; border-top: 1px solid var(--border); padding-top: 15px;">
+            <a href="https://ininini.booth.pm/" target="_blank" rel="noopener noreferrer" class="nav-menu-link" style="background: #f8f9fc;">
+                <span class="nav-menu-label" style="color: var(--text);">BOOTH Store ↗</span>
+                <span class="nav-menu-desc" style="color: var(--text-sub);">配信サムネイルなどの素材置き場</span>
+            </a>
+        </li>
+    </ul>
+</nav>
+
+<div class="container">
+    <div class="hero-section"><div class="hero-banner-wrapper"><img src="./index-banner.png" class="hero-banner-img"></div></div>
+
+    <section class="news-container">
+        <div class="news-header"><span class="news-title">LATEST NEWS</span><span class="news-sub">アップデート・お知らせ</span></div>
+        <ul class="news-list">
+            <li class="news-item" onclick="openNews(0)">
+                <span class="news-date">2026.03.29</span><span class="news-badge new">UPDATE</span>
+                <span class="news-text">F&Q(よくある質問)等のページを追加しました！</span><span class="news-arrow">→</span>
+            </li><li class="news-item" onclick="openNews(0)">
+
+                <span class="news-date">2026.03.29</span><span class="news-badge new">UPDATE</span>
+                <span class="news-text">スマホからの画像保存に対応しました！</span><span class="news-arrow">→</span>
+            </li>
+            <li class="news-item" onclick="openNews(2)">
+                <span class="news-date">2026.03.28</span><span class="news-badge new">NEW</span>
+                <span class="news-text">V-Toolsが本日オープンしました！</span><span class="news-arrow">→</span>
+            </li>
+        </ul>
+    </section>
+
+    <a href="https://ininini.booth.pm/" target="_blank" rel="noopener noreferrer" class="booth-banner">
+        <span class="booth-badge">BOOTH</span>
+        <span class="booth-text">VTuberの配信活動に使えるサムネイル素材などを置いています。</span>
+        <span class="booth-arrow">→</span>
+    </a>
+
+    <ul class="gallery-list">
+        <li class="gallery-card">
+            <a href="./schedule/schedule.html" class="card-link">
+                <div class="item-badge">CREATIVE TOOL</div>
+                <img src="./schedule_banner.png" alt="SCHEDULE-MAKER" class="item-banner">
+                <div class="item-overlay">
+                    <h3 class="item-title">SCHEDULE-MAKER</h3>
+                    <p class="item-desc">告知用スケジュールを美しく。自作背景に座標を合わせて文字を配置するプロ仕様。</p>
+                </div>
+            </a>
+        </li>
+
+        <li class="gallery-card">
+            <a href="./watermark.html" class="card-link">
+                <div class="item-badge">IMAGE TOOL</div>
+                <img src="./watermark-banner.png" alt="WATERMARK STUDIO" class="item-banner">
+                <div class="item-overlay">
+                    <h3 class="item-title">WATERMARK STUDIO</h3>
+                    <p class="item-desc">イラストに透かしを。自由配置、タイル敷き詰めに対応した保護ツール。</p>
+                </div>
+            </a>
+        </li>
+
+        <li class="gallery-card">
+            <a href="./stacker.html" class="card-link">
+                <div class="item-badge">IMAGE TOOL</div>
+                <img src="./staker_banner.png" alt="OHAV-STACKER" class="item-banner">
+                <div class="item-overlay">
+                    <h3 class="item-title">OHAV-STACKER</h3>
+                    <p class="item-desc">おはVや告知画像をサクッと制作。画像を自在に重ねられるスタッカー。</p>
+                </div>
+            </a>
+        </li>
+
+        <li class="gallery-card">
+            <a href="./neta-maker.html" class="card-link">
+                <div class="item-badge">CREATIVE TOOL</div>
+                <img src="./neta_banner.png" alt="NETA-MAKER" class="item-banner">
+                <div class="item-overlay">
+                    <h3 class="item-title">NETA-MAKER STUDIO</h3>
+                    <p class="item-desc">アイディアを秒速で形に。SNSを盛り上げるネタ画像制作スタジオ。</p>
+                </div>
+            </a>
+        </li>
+    </ul>
+</div>
+
+<div id="newsModal" class="modal-overlay" onclick="closeNews()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <span class="close-btn" onclick="closeNews()">&times;</span>
+        <div id="modalMeta" class="modal-meta"></div>
+        <h2 id="modalTitle"></h2>
+        <div id="modalBody" class="modal-body"></div>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <img src="./logo.png" alt="V-TOOLS" class="f-logo">
+            <p class="tagline">Creative Suite for Next Generation</p>
+        </div>
+
+        <nav class="f-nav">
+            <div class="nav-col">
+                <span class="nav-label">HOME</span>
+                <a href="./index.html">Top Page</a>
+            </div>
+            <div class="nav-col">
+                <span class="nav-label">TOOLS</span>
+                <a href="./watermark.html">Watermark</a>
+                <a href="./stacker.html">Stacker</a>
+            </div>
+            <div class="nav-col">
+                <span class="nav-label">CREATIVE</span>
+                <a href="./neta-maker.html">Neta-Maker</a>
+                <a href="./schedule/schedule.html">Schedule</a>
+            </div>
+            <div class="nav-col">
+                <span class="nav-label">OFFICIAL</span>
+                <a href="https://ininini.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH Store ↗</a>
+            </div>
+            <div class="nav-col">
+                <span class="nav-label">SUPPORT</span>
+                <a href="./faq.html">FAQ</a>
+                <a href="./about.html">About</a>
+                <a href="./contact.html">Contact</a>
+            </div>
+            <div class="nav-col">
+                <span class="nav-label">LEGAL</span>
+                <a href="./terms.html">Terms of Service</a>
+                <a href="./policy.html">Privacy Policy</a>
+            </div>
+        </nav>
+    </div>
+    <div class="footer-bottom"><p class="copy">&copy; 2026 V-TOOLS. / TOKYO, JAPAN.</p></div>
+</footer>
+
+<script>
+    const navBtn = document.getElementById('navBtn'), navMenu = document.getElementById('navMenu');
+    navBtn.onclick = (e) => { e.stopPropagation(); navBtn.classList.toggle('active'); navMenu.classList.toggle('active'); };
+    document.addEventListener('click', (e) => { if (navMenu.classList.contains('active') && !navMenu.contains(e.target) && e.target !== navBtn) { navBtn.classList.remove('active'); navMenu.classList.remove('active'); } });
+
+    const newsData = [
+   { 
+            date: "2026.03.31", 
+            label: "NEW", 
+            title: "F&Q(よくある質問)等のページを追加しました", 
+            body: "より安心してご利用いただけるように、<br><br>F&Q(よくある質問)等のページを追加しました。<br><br>ABOUT / 運営者情報にV-Tools 開発の背景と想いを記載しました。<br><br>今後ともV-Toolsをよろしくお願いいたします。" 
+        },
+        { 
+            date: "2026.03.29", 
+            label: "UPDATE", 
+            title: "スマホからの画像保存に対応しました！", 
+            body: "全てのツールにおいて以下のアップデートを加えました。<br><br>PCからのご利用の場合は、従来通り「画像を保存する」ボタンから直接ダウンロードが可能です。<br><br>スマホ・タブレット等のモバイル端末からご利用の場合は、ボタンを押した後にプレビュー画面が表示されますので、その画像を長押しして「写真に保存」等を選択することで、直接カメラロールに画像を保存できるようになりました。<br><br>今後ともV-Toolsをよろしくお願いいたします。" 
+        },
+        { 
+            date: "2026.03.28", 
+            label: "NEW", 
+            title: "V-Tools 本日オープン！", 
+            body: "VTuberの活動をより便利に、より楽しく支えるクリエイティブツールサイト「V-Tools」がオープンしました。<br><br>スケジュール作成や、スタンプ感覚で使える透かし入れなど、全てのツールは登録不要・無料で今すぐお使いいただけます。<br>今後も続々と新機能を追加予定です。ぜひブックマークをお願いします！" 
+        }
+    ];
+
+    function openNews(index) {
+        const data = newsData[index];
+        if(!data) return;
+        document.getElementById('modalMeta').innerHTML = `<span>${data.date}</span><span class="news-badge ${data.label.toLowerCase()}">${data.label}</span>`;
+        document.getElementById('modalTitle').innerText = data.title;
+        document.getElementById('modalBody').innerHTML = data.body;
+        document.getElementById('newsModal').style.display = 'flex';
+        document.body.style.overflow = 'hidden'; 
+    }
+    function closeNews() { document.getElementById('newsModal').style.display = 'none'; document.body.style.overflow = 'auto'; }
+</script>
+</body>
+</html>

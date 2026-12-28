@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RHLM385CRF"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-RHLM385CRF');</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3226915964315740" crossorigin="anonymous"></script>
+    <link rel="icon" href="/fabicon.png?v=1" type="image/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NETA-MAKER v1.0 | V-TOOLS</title>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&family=Dela+Gothic+One&family=Noto+Serif+JP:wght@900&family=Sawarabi+Mincho&family=Shippori+Mincho:wght@800&family=Noto+Sans+JP:wght@700&family=Zen+Maru+Gothic:wght@700;900&family=BIZ+UDPGothic:wght@700&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #6c7dff; --bg: #f0f2f5; --panel: #ffffff; --text: #33334e; --border: #e1e1e8; }
+        body { font-family: 'Quicksand', 'Noto Sans JP', sans-serif; background: var(--bg); color: var(--text); margin: 0; display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
+        
+        header { padding: 0 15px; height: 60px; display: flex; justify-content: space-between; align-items: center; background: #fff; border-bottom: 1px solid var(--border); z-index: 2000; flex-shrink: 0; }
+        .header-left { display: flex; align-items: center; gap: 5px; }
+        .header-logo-img { height: 24px; cursor: pointer; }
+        .version-tag { font-size: 9px; color: var(--accent); font-weight: 900; letter-spacing: 0.2em; margin-left: 5px; }
+
+        .nav-trigger { border: none; background: none; cursor: pointer; padding: 10px; display: flex; flex-direction: column; gap: 4px; z-index: 2100; }
+        .nav-trigger span { display: block; width: 20px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s; }
+        .nav-trigger.active span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+        .nav-trigger.active span:nth-child(2) { opacity: 0; }
+        .nav-trigger.active span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+        .nav-menu { position: fixed; top: 0; left: 0; width: 280px; height: 100vh; background: #fff; border-right: 1px solid var(--border); transform: translateX(-100%); transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1900; padding: 80px 20px 40px; box-shadow: 10px 0 30px rgba(0,0,0,0.05); box-sizing: border-box; overflow-y: auto; }
+        .nav-menu.active { transform: translateX(0); }
+        .nav-menu-list { list-style: none; padding: 0; margin: 0; }
+        .nav-menu-item { margin-bottom: 8px; }
+        .nav-menu-link { display: block; padding: 12px 15px; color: var(--text); text-decoration: none; border-radius: 10px; transition: 0.2s; }
+        .nav-menu-link:hover { background: #f8f9fc; color: var(--accent); }
+        .nav-menu-link.active { background: rgba(108, 125, 255, 0.1); color: var(--accent); }
+        .nav-menu-label { display: block; font-weight: 800; font-size: 13px; line-height: 1.2; }
+        .nav-menu-desc { display: block; font-size: 9px; font-weight: 700; opacity: 0.6; margin-top: 2px; }
+
+        main { flex: 1; display: flex; overflow: hidden; position: relative; flex-direction: row; }
+
+        .preview-area { flex: 1; background: #dcdde1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; overflow: hidden; position: relative; }
+        .canvas-container { position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.15); background: #fff; line-height: 0; border-radius: 4px; max-width: 100%; max-height: 100%; display: flex; align-items: center; justify-content: center; }
+        canvas { max-width: 100%; max-height: 70vh; width: auto; height: auto; object-fit: contain; touch-action: none; outline: none; }
+
+        .quick-tools { 
+            margin-top: 15px; display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; 
+            gap: 8px; background: rgba(255,255,255,0.95); padding: 10px 15px; border-radius: 50px; 
+            backdrop-filter: blur(10px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); z-index: 5; max-width: 95vw; scrollbar-width: none;
+        }
+        .quick-tools::-webkit-scrollbar { display: none; }
+        
+        .tool-btn { border: none; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; transition: 0.2s; color: var(--text); min-width: 50px; border-radius: 12px; flex-shrink: 0; }
+        .tool-btn svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.5; fill: none; }
+        .tool-btn:hover { background: rgba(108,125,255,0.1); }
+        .tool-btn.active { background: var(--accent); color: white; }
+        .tool-btn span { font-size: 8px; font-weight: 800; }
+        .tool-divider { width: 1px; height: 20px; background: #eee; margin: 0 4px; align-self: center; flex-shrink: 0; }
+
+        .side-panel { width: 380px; background: var(--panel); border-left: 1px solid var(--border); display: flex; flex-direction: column; height: 100%; flex-shrink: 0; }
+        .panel-content { flex: 1; padding: 25px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+        .section-card { background: #f8f9fc; border-radius: 18px; padding: 20px; margin-bottom: 20px; border: 1px solid var(--border); }
+        .section-title { font-size: 11px; font-weight: 900; color: var(--accent); margin-bottom: 12px; display: block; text-transform: uppercase; }
+
+        .control-item { margin-bottom: 12px; }
+        label { font-size: 10px; font-weight: 800; color: #777; display: block; margin-bottom: 6px; }
+        input[type="range"] { width: 100%; accent-color: var(--accent); }
+        select, textarea, input[type="text"], input[type="color"] { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; box-sizing: border-box; background: #fff; font-family: inherit;}
+
+        .panel-footer { padding: 20px; border-top: 1px solid var(--border); background: #fff; flex-shrink: 0; text-align: center; }
+        .save-btn { width: 100%; background: var(--accent); color: white; border: none; padding: 15px; border-radius: 50px; font-weight: 900; font-size: 15px; cursor: pointer; }
+        .save-hint { font-size: 10px; color: #999; margin-top: 8px; font-weight: 700; }
+
+        #saveModal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 5000; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(10px); }
+        #saveModal img { max-width: 100%; max-height: 70vh; border-radius: 10px; box-shadow: 0 0 30px rgba(0,0,0,0.5); }
+        #saveModal p { color: white; margin: 20px 0; font-weight: 800; text-align: center; line-height: 1.6; font-size: 14px; }
+
+        @media (max-width: 900px) {
+            main { flex-direction: column; overflow: hidden; }
+            .side-panel { width: 100%; flex: 1; border-left: none; overflow: hidden; }
+            .preview-area { height: 40vh; min-height: 300px; flex: none; border-bottom: 1px solid var(--border); padding: 5px; }
+            .quick-tools { border-radius: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <button class="nav-trigger" id="navBtn"><span></span><span></span><span></span></button>
+        <a href="index.html"><img src="logo.png" alt="V-TOOLS" class="header-logo-img"></a>
+        <span class="version-tag">NETA-MAKER v1.0</span>
+    </div>
+</header>
+
+<input type="file" id="imageAddInput" accept="image/*" style="display:none;" onchange="handleAddImage(this)">
+
+<nav class="nav-menu" id="navMenu">
+    <ul class="nav-menu-list">
+        <li class="nav-menu-item"><a href="index.html" class="nav-menu-link"><span class="nav-menu-label">TOP</span></a></li>
+        <li class="nav-menu-item"><a href="watermark.html" class="nav-menu-link"><span class="nav-menu-label">WATERMARK-STUDIO</span><span class="nav-menu-desc">（透かし入れ）</span></a></li>
+        <li class="nav-menu-item"><a href="stacker.html" class="nav-menu-link"><span class="nav-menu-label">OHAV-STACKER</span><span class="nav-menu-desc">（画像重ね）</span></a></li>
+        <li class="nav-menu-item"><a href="neta-maker.html" class="nav-menu-link active"><span class="nav-menu-label">NETA-MAKER</span><span class="nav-menu-desc">（SNSネタ画像）</span></a></li>
+        <li class="nav-menu-item"><a href="schedule/schedule.html" class="nav-menu-link"><span class="nav-menu-label">SCHEDULE-MAKER</span><span class="nav-menu-desc">（配信スケジュール）</span></a></li>
+    </ul>
+</nav>
+
+<main id="mainLayout">
+    <section class="preview-area">
+        <div class="canvas-container"><canvas id="canvas" tabindex="0"></canvas></div>
+        <div class="quick-tools">
+            <button class="tool-btn active" id="tool-select" onclick="setTool('select')">
+                <svg viewBox="0 0 24 24" stroke="currentColor"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+                <span>選択</span>
+            </button>
+            <div class="tool-divider"></div>
+            <button class="tool-btn" onclick="undo()" id="undoBtn">
+                <svg viewBox="0 0 24 24" stroke="currentColor"><path d="M9 14L4 9l5-5M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+                <span>戻る</span>
+            </button>
+            <button class="tool-btn" onclick="redo()" id="redoBtn">
+                <svg viewBox="0 0 24 24" stroke="currentColor"><path d="M15 14l5-5-5-5M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+                <span>進む</span>
+            </button>
+            <div class="tool-divider"></div>
+            <button class="tool-btn" onclick="addLayer('bubble')">
+                <svg viewBox="0 0 24 24" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>吹出</span>
+            </button>
+            <button class="tool-btn" onclick="document.getElementById('imageAddInput').click()">
+                <svg viewBox="0 0 24 24" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>画像</span>
+            </button>
+            <button class="tool-btn" onclick="addLayer('focus')">
+                <svg viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+                <span>集中</span>
+            </button>
+            <button class="tool-btn" onclick="addLayer('text')">
+                <svg viewBox="0 0 24 24" stroke="currentColor"><path d="M11 4H4v14h14v-7"/></svg>
+                <span>文字</span>
+            </button>
+            <div class="tool-divider"></div>
+            <button class="tool-btn" onclick="resetCanvas()">
+                <svg viewBox="0 0 24 24" stroke="currentColor"><path d="M23 4v6h-6M1 20v-6h6"/></svg>
+                <span>初期化</span>
+            </button>
+        </div>
+    </section>
+
+    <aside class="side-panel" id="sidePanel">
+        <div class="panel-content">
+            <div class="section-card">
+                <span class="section-title">01. Canvas Setting</span>
+                <div class="control-item">
+                    <label>キャンバスサイズ</label>
+                    <select id="canvasSize">
+                        <option value="auto" selected>画像に合わせる</option>
+                        <option value="1920x1080">1920x1080 (16:9)</option>
+                        <option value="1080x1080">1080x1080 (1:1)</option>
+                    </select>
+                </div>
+                <div class="control-item" style="margin-bottom:0;">
+                    <label>背景画像（一番下に敷く）</label>
+                    <input type="file" id="bgInput" accept="image/*">
+                </div>
+            </div>
+
+            <div id="layerControls" style="display:none;">
+                <span class="section-title">02. Edit Element</span>
+                
+                <div id="bubbleSettings" class="section-card" style="display:none; background:#fff;">
+                    <div class="control-item">
+                        <label>形</label>
+                        <select id="bubbleShape">
+                            <option value="ellipse">楕円</option>
+                            <option value="spike">ギザギザ</option>
+                            <option value="burst">驚きバースト</option>
+                            <option value="rect">四角</option>
+                        </select>
+                    </div>
+                    <div id="tailControlsGroup">
+                        <div class="control-item"><label>尻尾の向き</label><input type="range" id="tailAngle" min="0" max="360"></div>
+                        <div style="display:flex; gap:10px;">
+                            <div class="control-item" style="flex:1;"><label>尻尾太さ</label><input type="range" id="tailWidth" min="10" max="100"></div>
+                            <div class="control-item" style="flex:1;"><label>尻尾長さ</label><input type="range" id="tailLength" min="0" max="300"></div>
+                        </div>
+                    </div>
+                    <div id="specialControlsGroup" style="display:none;">
+                        <div class="control-item"><label>密度</label><input type="range" id="specialCount" min="20" max="600"></div>
+                        <div class="control-item"><label>中空サイズ</label><input type="range" id="specialInner" min="10" max="300"></div>
+                        <div class="control-item"><label>インパクト</label><input type="range" id="specialWidth" min="1" max="20" step="0.5"></div>
+                    </div>
+                    <div style="display:flex; gap:10px; margin-top:10px;">
+                        <div class="control-item" id="strokeWidthArea" style="flex:1;"><label>枠の太さ</label><input type="range" id="strokeWidth" min="0" max="30"></div>
+                        <div class="control-item" style="flex:1;"><label>枠線色</label><input type="color" id="strokeColor"></div>
+                        <div class="control-item" style="flex:1;"><label>塗り色</label><input type="color" id="fillColor"></div>
+                    </div>
+                </div>
+
+                <div id="textSettings" class="section-card" style="display:none; background:#fff;">
+                    <div class="control-item"><label>セリフ内容</label><textarea id="textInput" rows="2"></textarea></div>
+                    <div style="display:flex; gap:10px; margin-top:10px;">
+                        <div class="control-item" style="flex:1;"><label>向き</label><button class="save-btn" style="padding:10px; font-size:12px; background:#eee; color:#333;" onclick="toggleWritingMode()">縦 / 横</button></div>
+                        <div class="control-item" style="flex:1;"><label>文字色</label><input type="color" id="textColor"></div>
+                    </div>
+                    <div class="control-item" style="margin-top:10px;">
+                        <label>フォント</label>
+                        <select id="fontFamily">
+                            <option value="'Zen Maru Gothic'">Zen Maru (かわいい)</option>
+                            <option value="'M PLUS Rounded 1c'">Rounded M+ (ポップ)</option>
+                            <option value="'BIZ UDPGothic'">BIZ Gothic (元気)</option>
+                            <option value="'Dela Gothic One'">Dela Gothic (強調)</option>
+                            <option value="'Shippori Mincho'">しっぽり明朝 (シリアス)</option>
+                            <option value="'Noto Serif JP'">Noto Serif (高級感)</option>
+                            <option value="'Sawarabi+Mincho'">さわらび明朝 (ホラー)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="focusSettings" class="section-card" style="display:none; background:#fff;">
+                    <div class="control-item"><label>線の密度</label><input type="range" id="focusCount" min="20" max="600"></div>
+                    <div class="control-item"><label>顔を出す範囲</label><input type="range" id="focusInner" min="0" max="600"></div>
+                    <div class="control-item"><label>線の強弱</label><input type="range" id="focusWidth" min="1" max="15" step="0.5"></div>
+                </div>
+
+                <div id="imageSettings" class="section-card" style="display:none; background:#fff;">
+                    <div class="control-item"><label>不透明度</label><input type="range" id="imageOpacity" min="0" max="100"></div>
+                </div>
+
+                <div style="display:flex; gap:10px; margin-top:15px;">
+                    <button onclick="moveToFront()" class="save-btn" style="background:#333; flex:1; padding:10px;">最前面へ</button>
+                    <button onclick="deleteSelected()" class="save-btn" style="background:#ff5c5c; flex:1; padding:10px;">削除</button>
+                </div>
+            </div>
+            <div style="height:50px;"></div>
+        </div>
+        <div class="panel-footer">
+            <button class="save-btn" onclick="generateSavePreview()">画像を保存する</button>
+            <div class="save-hint">スマホはボタン後に画像を「長押し」して保存</div>
+        </div>
+    </aside>
+</main>
+
+<div id="saveModal">
+    <img id="saveImgPreview" src="" alt="Save Preview">
+    <p>画像を長押しして<br>「"写真"に保存」を選択してください</p>
+    <button class="save-btn" style="width:200px;" onclick="closeSaveModal()">キャンセル</button>
+</div>
+
+<script>
+    const canvas = document.getElementById('canvas'), ctx = canvas.getContext('2d');
+    const navBtn = document.getElementById('navBtn'), navMenu = document.getElementById('navMenu');
+    let layers = [], bgImg = null, selectedIdx = -1, activeTool = 'select';
+    let isDragging = false, isResizing = false, isRotating = false, startAngle = 0;
+    let history = [], redoStack = [];
+
+    navBtn.onclick = (e) => { e.stopPropagation(); navBtn.classList.toggle('active'); navMenu.classList.toggle('active'); };
+    document.addEventListener('click', (e) => { if (navMenu.classList.contains('active') && !navMenu.contains(e.target) && e.target !== navBtn) { navBtn.classList.remove('active'); navMenu.classList.remove('active'); } });
+
+    function setTool(tool) {
+        activeTool = tool;
+        document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+        if(tool === 'select') document.getElementById('tool-select').classList.add('active');
+        canvas.style.cursor = tool === 'select' ? 'default' : 'crosshair';
+    }
+
+    function pushState() {
+        const state = JSON.stringify({ 
+            layers: layers.map(l => l.type === 'image' ? {...l, img: l.img.src} : l), 
+            bgImg: bgImg ? bgImg.src : null, 
+            canvasW: canvas.width, 
+            canvasH: canvas.height,
+            sizeMode: document.getElementById('canvasSize').value
+        });
+        if (history.length > 0 && history[history.length - 1] === state) return;
+        history.push(state); if (history.length > 50) history.shift();
+        redoStack = [];
+    }
+
+    function undo() { if (history.length <= 1) return; redoStack.push(history.pop()); applyState(history[history.length - 1]); }
+    function redo() { if (redoStack.length === 0) return; const s = redoStack.pop(); history.push(s); applyState(s); }
+
+    function applyState(sStr) {
+        const s = JSON.parse(sStr);
+        canvas.width = s.canvasW || 1280; canvas.height = s.canvasH || 720;
+        if (s.sizeMode) document.getElementById('canvasSize').value = s.sizeMode;
+        
+        let loadedCount = 0; let targetLoad = (s.bgImg ? 1 : 0) + s.layers.filter(l=>l.type==='image').length;
+        const checkReady = () => { loadedCount++; if (loadedCount >= targetLoad) { selectedIdx = -1; syncUI(); draw(); } };
+        
+        if (s.bgImg) { bgImg = new Image(); bgImg.onload = checkReady; bgImg.src = s.bgImg; } else { bgImg = null; }
+        layers = s.layers.map(l => { if (l.type === 'image') { const i = new Image(); i.onload = checkReady; i.src = l.img; return { ...l, img: i }; } return l; });
+        if (targetLoad === 0) { selectedIdx = -1; syncUI(); draw(); }
+    }
+
+    canvas.width = 1280; canvas.height = 720;
+
+    document.getElementById('canvasSize').addEventListener('change', (e) => {
+        const mode = e.target.value;
+        if (mode === '1920x1080') {
+            canvas.width = 1920; canvas.height = 1080;
+        } else if (mode === '1080x1080') {
+            canvas.width = 1080; canvas.height = 1080;
+        } else if (mode === 'auto') {
+            if (bgImg) {
+                canvas.width = bgImg.width; canvas.height = bgImg.height;
+            } else {
+                const firstImg = layers.find(l => l.type === 'image');
+                if (firstImg) {
+                    canvas.width = firstImg.img.width; canvas.height = firstImg.img.height;
+                } else {
+                    canvas.width = 1280; canvas.height = 720;
+                }
+            }
+        }
+        pushState(); draw();
+    });
+
+    function draw() {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,canvas.width,canvas.height);
+        if(bgImg) ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
+        
+        layers.forEach((l, idx) => {
+            ctx.save();
+            if (l.type !== 'focus') { ctx.translate(l.x, l.y); ctx.rotate(l.rotation); }
+            if (l.type === 'image') { ctx.globalAlpha = l.opacity/100; ctx.drawImage(l.img, -l.w/2, -l.h/2, l.w, l.h); }
+            if (l.type === 'bubble') drawBubble(l);
+            if (l.type === 'text') drawText(l);
+            if (l.type === 'focus') drawFocus(l);
+            
+            if (idx === selectedIdx) {
+                ctx.restore(); ctx.save(); if (l.type !== 'focus') { ctx.translate(l.x, l.y); ctx.rotate(l.rotation); }
+                ctx.strokeStyle="#6c7dff"; ctx.lineWidth=3; ctx.strokeRect(-l.w/2-5, -l.h/2-5, l.w+10, l.h+10);
+                ctx.fillStyle = "#6c7dff"; ctx.fillRect(l.w/2, l.h/2, 12, 12); 
+                ctx.beginPath(); ctx.arc(l.w/2 + 5, -l.h/2 - 5, 10, 0, Math.PI*2); ctx.fill(); 
+            }
+            ctx.restore();
+        });
+    }
+
+    function drawBubble(l) {
+        ctx.beginPath(); const w = l.w/2, h = l.h/2;
+        if (l.shape === 'ellipse') {
+            const r = l.tailAngle * Math.PI/180, tw = l.tailWidth * Math.PI/360;
+            ctx.ellipse(0, 0, w, h, 0, r + tw, r - tw + Math.PI*2); ctx.lineTo(Math.cos(r)*(w + l.tailLength), Math.sin(r)*(h + l.tailLength));
+        } else if (l.shape === 'spike') {
+            const count = 48, seed = l.bubbleSeed || 0.5;
+            for(let i=0; i <= count; i++){
+                const angle = (i/count) * Math.PI * 2, pr = Math.abs(Math.sin((i % count) * seed * 10)); 
+                const rx = i % 2 === 0 ? w * (1 + pr * 0.4) : w * 0.85, ry = i % 2 === 0 ? h * (1 + pr * 0.4) : h * 0.85;
+                if(i === 0) ctx.moveTo(Math.cos(angle) * rx, Math.sin(angle) * ry); else ctx.lineTo(Math.cos(angle) * rx, Math.sin(angle) * ry);
+            }
+        } else if (l.shape === 'burst') {
+            const count = l.specialCount, seed = l.bubbleSeed, inSize = l.specialInner, tipImp = l.specialWidth;
+            ctx.fillStyle = l.strokeColor;
+            for(let i=0; i < count; i++){
+                const baseA = (i / count) * Math.PI * 2, angle = baseA + (Math.sin(i * seed * 10) * 0.1), pr = Math.abs(Math.sin(i * seed * 15.7));
+                const inRX = inSize * (w/100), inRY = inSize * (h/100), outRX = w * (0.9 + pr * 0.4), outRY = h * (0.9 + pr * 0.4);
+                const tx = Math.cos(angle) * outRX, ty = Math.sin(angle) * outRY, bx = Math.cos(angle) * inRX, by = Math.sin(angle) * inRY;
+                ctx.beginPath(); ctx.moveTo(bx, by);
+                const shift = (tipImp * 0.02) * (1 - pr * 0.3), mx = (inRX + outRX) * 0.4, my = (inRY + outRY) * 0.4;
+                ctx.quadraticCurveTo(Math.cos(angle - shift) * mx, Math.sin(angle - shift) * my, tx, ty);
+                ctx.quadraticCurveTo(Math.cos(angle + shift) * mx, Math.sin(angle + shift) * my, bx, by);
+                ctx.closePath(); ctx.fill();
+            }
+            ctx.beginPath(); ctx.ellipse(0, 0, inSize * (w/100), inSize * (h/100), 0, 0, Math.PI*2); ctx.fillStyle = l.fillColor; ctx.fill(); return;
+        } else if (l.shape === 'rect') ctx.rect(-w, -h, l.w, l.h);
+        ctx.closePath(); ctx.fillStyle = l.fillColor; ctx.fill();
+        if(l.strokeWidth > 0){ ctx.strokeStyle = l.strokeColor; ctx.lineWidth = l.strokeWidth; ctx.lineJoin = "round"; ctx.stroke(); }
+    }
+
+    function drawText(l) {
+        const fs = l.vertical ? l.w/1.2 : l.h/1.2; ctx.font = `bold ${fs}px ${l.font}`; ctx.fillStyle = l.color; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        const lines = l.content.split('\n');
+        if (!l.vertical) lines.forEach((line, i) => ctx.fillText(line, 0, (i - (lines.length - 1) / 2) * fs * 1.2));
+        else lines.forEach((line, li) => { const xOff = ((lines.length - 1) / 2 - li) * fs * 1.2; line.split('').forEach((char, ci) => ctx.fillText(char, xOff, (ci - (line.length - 1) / 2) * fs)); });
+    }
+
+    function drawFocus(l) {
+        ctx.save(); ctx.fillStyle = "black"; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(l.x, l.y); ctx.rotate(l.rotation);
+        const c = l.count, inR = l.inner, out = Math.max(canvas.width, canvas.height)*1.5;
+        for (let i = 0; i < c; i++) {
+            const a = (i / c) * Math.PI * 2, ri = inR + (l.offsets[i]*20), t = (l.offsets[i]*2 + 0.5) * l.focusWidth;
+            ctx.beginPath(); ctx.moveTo(Math.cos(a)*ri, Math.sin(a)*ri); ctx.lineTo(Math.cos(a-t/inR)*out, Math.sin(a-t/inR)*out); ctx.lineTo(Math.cos(a+t/inR)*out, Math.sin(a+t/inR)*out); ctx.fill();
+        }
+        ctx.restore();
+    }
+
+    document.getElementById('bgInput').onchange = (e) => {
+        if (!e.target.files[0]) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => { 
+                bgImg = img; 
+                if(document.getElementById('canvasSize').value === 'auto') {
+                    canvas.width = img.width; 
+                    canvas.height = img.height; 
+                }
+                pushState(); draw(); 
+            };
+            img.src = ev.target.result;
+        };
+        reader.readAsDataURL(e.target.files[0]);
+        e.target.value = ""; 
+    };
+
+    function handleAddImage(input) {
+        if (!input.files[0]) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+                const sizeMode = document.getElementById('canvasSize').value;
+                const hasImgLayer = layers.some(l => l.type === 'image');
+                
+                if (sizeMode === 'auto' && !bgImg && !hasImgLayer) {
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    layers.push({ type: 'image', img, x: canvas.width/2, y: canvas.height/2, w: img.width, h: img.height, rotation:0, opacity:100, ratio:img.width/img.height });
+                } else {
+                    const scale = Math.min(canvas.width*0.5/img.width, canvas.height*0.5/img.height, 1);
+                    layers.push({ type: 'image', img, x: canvas.width/2, y: canvas.height/2, w: img.width*scale, h: img.height*scale, rotation:0, opacity:100, ratio:img.width/img.height });
+                }
+                
+                selectedIdx = layers.length - 1; 
+                syncUI(); pushState(); draw();
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(input.files[0]);
+        input.value = ""; 
+    }
+
+    function addLayer(type) {
+        let l = { type, x: canvas.width/2, y: canvas.height/2, w: 250, h: 200, rotation: 0 };
+        if (type === 'bubble') Object.assign(l, { shape: 'burst', w: 300, h: 300, tailAngle: 45, tailWidth: 30, tailLength: 60, strokeWidth: 4, strokeColor: '#000000', fillColor: '#ffffff', bubbleSeed: Math.random(), specialCount: 100, specialInner: 40, specialWidth: 8 });
+        if (type === 'text') Object.assign(l, { content: 'ハッ！', font: "'Zen Maru Gothic'", color: '#000000', vertical: false, h: 100 });
+        if (type === 'focus') Object.assign(l, { count: 180, inner: 180, focusWidth: 3, offsets: Array.from({length: 600}, () => Math.random()) });
+        layers.push(l); selectedIdx = layers.length-1; setTool('select'); syncUI(); pushState(); draw();
+    }
+
+    function deleteSelected() { if(selectedIdx!==-1){ layers.splice(selectedIdx,1); selectedIdx=-1; syncUI(); pushState(); draw(); } }
+    function moveToFront() { if(selectedIdx!==-1){ layers.push(layers.splice(selectedIdx,1)[0]); selectedIdx=layers.length-1; pushState(); draw(); } }
+    
+    function toggleWritingMode() { if (selectedIdx === -1 || layers[selectedIdx].type !== 'text') return; const l = layers[selectedIdx]; l.vertical = !l.vertical; [l.w, l.h] = [l.h, l.w]; pushState(); draw(); }
+
+    function syncUI() {
+        const l = layers[selectedIdx]; document.getElementById('layerControls').style.display = l ? 'block' : 'none';
+        if (!l) return;
+        document.getElementById('bubbleSettings').style.display = l.type === 'bubble' ? 'block' : 'none';
+        document.getElementById('textSettings').style.display = l.type === 'text' ? 'block' : 'none';
+        document.getElementById('focusSettings').style.display = l.type === 'focus' ? 'block' : 'none';
+        document.getElementById('imageSettings').style.display = l.type === 'image' ? 'block' : 'none';
+        
+        if (l.type === 'text') { document.getElementById('textInput').value = l.content; document.getElementById('fontFamily').value = l.font; document.getElementById('textColor').value = l.color; }
+        else if (l.type === 'bubble') {
+            document.getElementById('bubbleShape').value = l.shape; document.getElementById('tailAngle').value = l.tailAngle; document.getElementById('tailWidth').value = l.tailWidth; document.getElementById('tailLength').value = l.tailLength;
+            document.getElementById('strokeWidth').value = l.strokeWidth; document.getElementById('strokeColor').value = l.strokeColor; document.getElementById('fillColor').value = l.fillColor;
+            document.getElementById('specialCount').value = l.specialCount; document.getElementById('specialInner').value = l.specialInner; document.getElementById('specialWidth').value = l.specialWidth;
+            document.getElementById('tailControlsGroup').style.display = (l.shape === 'ellipse') ? 'block' : 'none';
+            document.getElementById('specialControlsGroup').style.display = (l.shape === 'burst') ? 'block' : 'none';
+            document.getElementById('strokeWidthArea').style.display = (l.shape === 'burst') ? 'none' : 'block';
+        } else if (l.type === 'image') { document.getElementById('imageOpacity').value = l.opacity; }
+        else if (l.type === 'focus') { document.getElementById('focusCount').value = l.count; document.getElementById('focusInner').value = l.inner; document.getElementById('focusWidth').value = l.focusWidth; }
+    }
+
+    function updateLayerData() {
+        if (selectedIdx === -1) return; const l = layers[selectedIdx];
+        if (l.type === 'text') { l.content = document.getElementById('textInput').value; l.font = document.getElementById('fontFamily').value; l.color = document.getElementById('textColor').value; }
+        else if (l.type === 'bubble') {
+            l.shape = document.getElementById('bubbleShape').value; l.tailAngle = parseInt(document.getElementById('tailAngle').value); l.tailWidth = parseInt(document.getElementById('tailWidth').value); l.tailLength = parseInt(document.getElementById('tailLength').value);
+            l.strokeWidth = parseInt(document.getElementById('strokeWidth').value); l.strokeColor = document.getElementById('strokeColor').value; l.fillColor = document.getElementById('fillColor').value;
+            l.specialCount = parseInt(document.getElementById('specialCount').value); l.specialInner = parseInt(document.getElementById('specialInner').value); l.specialWidth = parseFloat(document.getElementById('specialWidth').value);
+        } else if (l.type === 'image') { l.opacity = parseInt(document.getElementById('imageOpacity').value); }
+        else if (l.type === 'focus') { l.count = parseInt(document.getElementById('focusCount').value); l.inner = parseInt(document.getElementById('focusInner').value); l.focusWidth = parseFloat(document.getElementById('focusWidth').value); }
+        syncUI(); draw();
+    }
+
+    const inputs = document.querySelectorAll('#sidePanel input, #sidePanel select:not(#canvasSize), #sidePanel textarea');
+    inputs.forEach(input => { input.onchange = pushState; input.oninput = updateLayerData; });
+
+    const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: (cx - rect.left) * (canvas.width / rect.width), y: (cy - rect.top) * (canvas.height / rect.height) };
+    };
+
+    canvas.onmousedown = canvas.ontouchstart = (e) => {
+        const p = getPos(e);
+        if (selectedIdx !== -1) {
+            const l = layers[selectedIdx];
+            const dx = p.x - l.x, dy = p.y - l.y, px = dx * Math.cos(-l.rotation) - dy * Math.sin(-l.rotation), py = dx * Math.sin(-l.rotation) + dy * Math.cos(-l.rotation);
+            if (Math.hypot(px - (l.w/2 + 5), py - (-l.h/2 - 5)) < 30) { isRotating = true; startAngle = Math.atan2(dy, dx) - l.rotation; return; }
+            if (Math.hypot(px - (l.w/2), py - (l.h/2)) < 30) { isResizing = true; return; }
+        }
+        if (activeTool === 'select') {
+            for (let i = layers.length - 1; i >= 0; i--) {
+                const l = layers[i];
+                const dx = p.x - l.x, dy = p.y - l.y, px = dx * Math.cos(-l.rotation) - dy * Math.sin(-l.rotation), py = dx * Math.sin(-l.rotation) + dy * Math.cos(-l.rotation);
+                if (px > -l.w/2 && px < l.w/2 && py > -l.h/2 && py < l.h/2) { selectedIdx = i; isDragging = true; syncUI(); draw(); return; }
+            }
+        }
+        selectedIdx = -1; syncUI(); draw();
+    };
+
+    window.onmousemove = window.ontouchmove = (e) => {
+        if (!isDragging && !isResizing && !isRotating) return;
+        const p = getPos(e); const l = layers[selectedIdx];
+        if (isDragging) { l.x = p.x; l.y = p.y; }
+        else if (isResizing) {
+            const dx = p.x - l.x, dy = p.y - l.y, px = dx * Math.cos(-l.rotation) - dy * Math.sin(-l.rotation), py = dx * Math.sin(-l.rotation) + dy * Math.cos(-l.rotation);
+            if (l.type === 'image' && l.ratio) { const d = Math.sqrt(px*px+py*py), cd = Math.sqrt((l.w/2)**2+(l.h/2)**2); l.w *= d/cd; l.h *= d/cd; }
+            else { l.w = Math.max(20, px * 2); l.h = Math.max(20, py * 2); }
+        } else if (isRotating) { l.rotation = Math.atan2(p.y - l.y, p.x - l.x) - startAngle; }
+        draw();
+    };
+    window.onmouseup = window.ontouchend = () => { if(isDragging || isResizing || isRotating) pushState(); isDragging = isResizing = isRotating = false; };
+
+    // 変更：PCは直接保存、スマホはモーダル表示に分岐
+    function generateSavePreview() {
+        selectedIdx = -1; draw();
+        const dataUrl = canvas.toDataURL("image/png");
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+        
+        if (isMobile) {
+            document.getElementById('saveImgPreview').src = dataUrl;
+            document.getElementById('saveModal').style.display = 'flex';
+        } else {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const date = String(now.getDate()).padStart(2, '0');
+            const hour = String(now.getHours()).padStart(2, '0');
+            const min = String(now.getMinutes()).padStart(2, '0');
+            const sec = String(now.getSeconds()).padStart(2, '0');
+            const fileName = `NETA_${year}_${month}_${date}_${hour}_${min}_${sec}.png`;
+            
+            const link = document.createElement('a'); 
+            link.download = fileName; 
+            link.href = dataUrl; 
+            link.click(); 
+        }
+    }
+    
+    function closeSaveModal() { document.getElementById('saveModal').style.display = 'none'; }
+    function resetCanvas() { if(confirm('初期化しますか？')){ layers=[]; bgImg=null; selectedIdx=-1; pushState(); draw(); } }
+
+    pushState(); draw();
+</script>
+</body>
+</html>
